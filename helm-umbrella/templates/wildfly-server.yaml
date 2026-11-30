@@ -36,7 +36,7 @@ spec:
           name: {{ .Values.runtime.secrets.adminSecretName }}
           key: password
 
-    # Database Parameters
+    # Database Parameters - Postgres Datasource
     - name: DB_HOST
       value: "external-postgres-db"
     - name: DB_PORT
