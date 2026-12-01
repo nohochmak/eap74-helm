@@ -40,6 +40,20 @@ build:
     #   value: "19.23.0.0" # What is the correct value?  What is the version of Oracle DB?
     # - name: ORACLE_DRIVER_ARTIFACT_ID
     #   value: "ojdbc8" #Move to ojdbc8 ?
+
+        # Credentials to connect to Nexus on OCP
+    # are taken from their secrets
+    - name: NEXUS_OCP_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          key: password
+          name: nexus-credentials
+    - name: NEXUS_OCP_USER
+      valueFrom:
+        secretKeyRef:
+          key: username
+          name: nexus-credentials
+          
   triggers: {}
   s2i:
     version: latest
