@@ -53,17 +53,6 @@ spec:
     periodSeconds: 10
     timeoutSeconds: 5
     failureThreshold: 30
-
-  startupProbe:
-    exec:
-      command:
-        - /bin/bash
-        - -c
-        - /opt/eap/bin/readinessProbe.sh
-    initialDelaySeconds: 15
-    periodSeconds: 10
-    timeoutSeconds: 5
-    failureThreshold: 30
     
   livenessProbe:
     exec:
