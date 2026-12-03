@@ -36,13 +36,13 @@ spec:
           name: {{ .Values.runtime.secrets.adminSecretName }}
           key: password
 
-    # Database Parameters - Postgres Datasource
+    # Database Parameters - Oracle Datasource - move these to values.yaml
     - name: DB_HOST
-      value: "external-postgres-db"
+      value: "external-oracle-db"
     - name: DB_PORT
-      value: "5432"
+      value: "1721"
     - name: DB_NAME
-      value: "postgresDB"
+      value: "FREE"
 
 
     - name: DB_USER

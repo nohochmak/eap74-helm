@@ -166,6 +166,7 @@
                 </datasource>
                 <datasource jndi-name="java:jboss/datasources/CoolstoreDS" pool-name="CoolstoreDS" enabled="true" use-java-context="true">
                     <connection-url>jdbc:oracle:thin:@//${env.DB_HOST}:${env.DB_PORT}/${env.DB_NAME}?socketTimeout=30&amp;connectTimeout=10</connection-url>
+                    <!-- jdbc:oracle:thin:@//localhost:1521/FREE -->
                     <!-- <connection-url>jdbc:postgresql://${env.DB_HOST:external-postgres-db}:${env.DB_PORT:5432}/${env.DB_NAME:postgresDB}?socketTimeout=30&amp;connectTimeout=10</connection-url> -->
                     <driver>oracle</driver>
                     <security>
