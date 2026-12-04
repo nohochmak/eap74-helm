@@ -13,7 +13,7 @@ runtime:
 
   database:
     serviceName: external-postgres-db
-    externalIp: "192.168.0.108" # <-- Replace with your verified PostgreSQL IP
+    externalIp: "192.168.0.107" # <-- Replace with your verified PostgreSQL IP
     port: 5432
 
   jgroups:
