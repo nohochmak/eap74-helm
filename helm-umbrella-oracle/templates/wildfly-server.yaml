@@ -36,6 +36,18 @@ spec:
           name: {{ .Values.runtime.secrets.adminSecretName }}
           key: password
 
+    - name: EAP_ADMIN_USER
+      valueFrom:
+        secretKeyRef:
+          name: {{ .Values.runtime.secrets.adminSecretName }}
+          key: username
+    - name: EAP_ADMIN_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: {{ .Values.runtime.secrets.adminSecretName }}
+          key: password
+
+
     # Database Parameters - Oracle Datasource - move these to values.yaml
     - name: DB_HOST
       value: "external-oracle-db"
