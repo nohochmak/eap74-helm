@@ -55,4 +55,12 @@ helm install multi-war-app jboss-eap/eap74 -f helm-values-eap7-build-remoteNexus
 ```
 oc apply -f Wildfly_EAP7.yaml
 ```
+11. ## Create a Route to the helloworld-rs.war application
+```
+oc apply -f route-helloworld-rs.yaml
+```
+12.  ## Test the new route to the app
+    1.  Find the new route in the list of Networking | Routes
+    2.  Click on the accepted route
+    ![link to helloworld-rs](assets/route-helloworld-rs.png)
 
