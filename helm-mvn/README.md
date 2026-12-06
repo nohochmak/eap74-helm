@@ -37,9 +37,12 @@ curl -k -u "admin:password" -L "nexus-laptop:8081/repository/maven-releases/org/
  oc project multi-war-helm-mvn
 ```
 
-8. ## Apply manifests for SA, secrets-nexus, secret-map-mgmt.yaml, endpointslices: laptop-nexus / remote-nexus
+8. ## Apply manifests for SA, secrets-nexus, secret-eap-mgmt.yaml, endpointslices: laptop-nexus / remote-nexus
 ```
-oc apply -f CreateSA ...
+oc apply -f CreateSA_EAP7.yaml
+oc apply -f secret-nexus-credentials.yaml
+oc apply -f secret-eap-mgmt-admin.yaml
+oc apply -f service-endptslice-ext-nexus.yaml
 ```
 9. ## Helm install to build the deployment image = EAP74 + war files
 
@@ -47,7 +50,7 @@ oc apply -f CreateSA ...
 helm install multi-war-app jboss-eap/eap74 -f helm-values-eap7-build-remoteNexus.yaml
 ```
 
-10. ## Apply WildflyServer manifest 
+10. ## Apply WildflyServer manifest to create a JBoss/Wildfly instance managed by JBoss EAP Operator
 
 ```
 oc apply -f Wildfly_EAP7.yaml
