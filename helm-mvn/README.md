@@ -1,0 +1,55 @@
+# Base EAP74 install using values from directory helm-mvn  from the eap74-helm GitHub repo
+
+1. ## Install Helm
+
+2. ## Add Helm repo for JBoss EAP and build Helm dependencies
+
+```
+helm repo add jboss-eap https://jbossas.github.io/eap-charts/
+```
+
+
+```
+helm dependency build # only for multi-war-umbrella
+```
+
+3. ## Install OpenShift CLI - oc
+
+4. ## Login to OpenShift
+
+```
+ oc login -u developer -p developer …
+```
+
+5. ## Install JBoss EAP Operator in openshift-operators (default) NS
+
+**From OpenShift 4.20 Catalog:  Jboss EAP Operator by Red Hat v. 3.2.28**
+
+6. ## Test authenticated access to laptop / remote Nexus. Below is from a running pod.
+
+```
+curl -k -u "admin:password" -L "nexus-laptop:8081/repository/maven-releases/org/jboss/eap/quickstarts/helloworld-rs/7.4.0.GA/helloworld-rs-7.4.0.GA.war"  -o /tmp/helloworld-rs.war
+```
+
+7. ## Create or connect to project / namespace
+
+```
+ oc project multi-war-helm-mvn
+```
+
+8. ## Apply manifests for SA, secrets-nexus, secret-map-mgmt.yaml, endpointslices: laptop-nexus / remote-nexus
+```
+oc apply -f CreateSA ...
+```
+9. ## Helm install to build the deployment image = EAP74 + war files
+
+```
+helm install multi-war-app jboss-eap/eap74 -f helm-values-eap7-build-remoteNexus.yaml
+```
+
+10. ## Apply WildflyServer manifest 
+
+```
+oc apply -f Wildfly_EAP7.yaml
+```
+
