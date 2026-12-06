@@ -52,10 +52,11 @@
 
 10. ## Apply WildflyServer manifest to create a JBoss/Wildfly instance managed by JBoss EAP Operator
    After application of the manifest below, review the pod logs until the pod is in a running state without errors.
+
    ```
    oc apply -f Wildfly_EAP7.yaml
    ```
-   
+
 11. ## Create a Route to the helloworld-rs.war application
    ```
    oc apply -f route-helloworld-rs.yaml
@@ -64,6 +65,6 @@
 
 12.  ## Test the new route to the app
     1.  Find the new route in the list of Networking | Routes
-    2.  Click on the accepted route
+    2.  Click on the accepted route link
 ![route-helloworld-rs](assets/route-helloworld-rs.png)
 
