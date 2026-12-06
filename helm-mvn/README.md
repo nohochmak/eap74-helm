@@ -59,8 +59,9 @@ oc apply -f Wildfly_EAP7.yaml
 ```
 oc apply -f route-helloworld-rs.yaml
 ```
+
 12.  ## Test the new route to the app
     1.  Find the new route in the list of Networking | Routes
     2.  Click on the accepted route
-    ![link to helloworld-rs](assets/route-helloworld-rs.png)
+![route-helloworld-rs](assets/route-helloworld-rs.png)
 
