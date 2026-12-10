@@ -1,23 +1,6 @@
 image:
   tag: latest
-nexus:
-  username: "admin"
-  password: "password"
-  url: "http://nexus-laptop:8081/repository/maven-releases/"
-  # url: "nexus3.multi-war-helm-mvn.svc.cluster.local:8081/repository/maven-public/" 
-
-maven:
-  mirrors:
-    - id: internal-nexus
-      name: Internal Nexus Mirror
-      url: http://nexus-laptop:8081/repository/maven-releases/
-      mirrorOf: "*"
-      
-  servers:
-    - id: internal-nexus
-      username: "admin"
-      password: "password"
-
+  
 build:
   enabled: true
   mode: s2i
@@ -25,7 +8,7 @@ build:
   #uri: 'https://github.com/nohochmak/eap74-helm.git'
   ref: main
   contextDir: war-collector
-  sourceSecret: secret-gitlab-credentials
+  #sourceSecret: secret-gitlab-credentials   # Unsupported in this version of Helm. Use the annotation in secret-gitlab-credentials.yaml
   output:
     kind: ImageStreamTag
   env:

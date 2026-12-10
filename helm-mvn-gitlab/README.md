@@ -39,10 +39,12 @@
 
 8. ## Apply manifests for SA, secrets-nexus, secret-eap-mgmt.yaml, endpointslices: laptop-nexus / remote-nexus
    ```
-   oc apply -f CreateSA_EAP7.yaml
-   oc apply -f secret-nexus-credentials.yaml
+   oc apply -f CreateSA_EAP7.yaml   
    oc apply -f secret-eap-mgmt-admin.yaml
+   oc apply -f secret-nexus-credentials.yaml
+   oc apply -f secret-gitlab-credentials.yaml
    oc apply -f service-endptslice-ext-nexus.yaml
+   oc apply -f service-endptslice-ext-gitlab.yaml
    ```
 9. ## Helm install to build the deployment image = EAP74 + war files
 
