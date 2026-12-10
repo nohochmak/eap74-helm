@@ -21,7 +21,8 @@ maven:
 build:
   enabled: true
   mode: s2i
-  uri: 'https://github.com/nohochmak/eap74-helm.git'
+  uri: 'http://localhost:8080/test-poc/eap74-helm-gl.git'
+  #uri: 'https://github.com/nohochmak/eap74-helm.git'
   ref: main
   contextDir: war-collector
   sourceSecret: secret-gitlab-credentials
