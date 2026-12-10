@@ -1,0 +1,77 @@
+
+
+apiVersion: wildfly.org/v1alpha1
+kind: WildFlyServer
+metadata:
+  name: multi-war-mvn
+  namespace: multi-war-helm-mvn
+spec:
+  serviceAccountName: coolstoresa
+  applicationImage: multi-war-app:latest
+  replicas: 1
+
+  env:
+    # Credentials to connect to Nexus on OCP
+    # are taken from their secrets
+    - name: NEXUS_OCP_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          key: password
+          name: nexus-credentials
+    - name: NEXUS_OCP_USER
+      valueFrom:
+        secretKeyRef:
+          key: username
+          name: nexus-credentials
+    # - EAP credentials to fix health check
+    - name: ADMIN_USERNAME
+      valueFrom:
+        secretKeyRef:
+          name: eap-mgmt-admin
+          key: username
+    - name: ADMIN_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: eap-mgmt-admin
+          key: password
+
+  resources:
+    limits:
+      cpu: "2"
+      memory: 2Gi
+    requests:
+      cpu: "500m"
+      memory: 1Gi
+
+  startupProbe:
+    exec:
+      command:
+        - /bin/bash
+        - -c
+        - /opt/eap/bin/readinessProbe.sh
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 30
+    
+  livenessProbe:
+    exec:
+      command:
+        - /bin/bash
+        - -c
+        - /opt/eap/bin/livenessProbe.sh
+    initialDelaySeconds: 10
+    periodSeconds: 15
+    timeoutSeconds: 5
+    failureThreshold: 3
+
+  readinessProbe:
+    exec:
+      command:
+        - /bin/bash
+        - -c
+        - /opt/eap/bin/readinessProbe.sh
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3

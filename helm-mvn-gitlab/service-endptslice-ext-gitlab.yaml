@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitlab-laptop
+spec:
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 8080d
+
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: gitlab-laptop-1
+  labels:
+    # Links this EndpointSlice directly to the Service above
+    kubernetes.io/service-name: gitlab-laptop
+addressType: IPv4
+ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080d
+endpoints:
+  # this address is host machine (laptop) Gateway 
+  # Discovery using: ifconfig | grep "inet " | grep -v 127.0.0.1
+  - addresses:  
+      - "192.168.0.106"
