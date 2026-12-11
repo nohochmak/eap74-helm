@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.runtime.repository.serviceName }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  ports:
+    - name: nexus
+      protocol: TCP
+      port: {{ .Values.runtime.repository.port }}
+      targetPort: {{ .Values.runtime.repository.port }}
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: {{ .Values.runtime.repository.serviceName }}-1
+  namespace: {{ .Release.Namespace }}
+  labels:
+    kubernetes.io/service-name: {{ .Values.runtime.repository.serviceName }}
+addressType: IPv4
+ports:
+  - name: nexus
+    protocol: TCP
+    port: {{ .Values.runtime.repository.port }}
+endpoints:
+  - addresses:
+      - {{ .Values.runtime.repository.externalHost | quote }}

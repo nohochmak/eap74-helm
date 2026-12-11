@@ -13,13 +13,13 @@ runtime:
 
   repository:
     serviceName: nexus-laptop
-    externalHost: "192.168.0.107"
+    externalHost: "192.168.0.106"
     port: 8081
 
 
   database:
     serviceName: external-postgres-db
-    externalIp: "192.168.0.107" # <-- Replace with your verified PostgreSQL IP
+    externalIp: "192.168.0.106" # <-- Replace with your verified PostgreSQL IP
     port: 5432
 
   jgroups:
