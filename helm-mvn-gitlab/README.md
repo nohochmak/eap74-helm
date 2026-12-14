@@ -67,7 +67,7 @@
       ```
 
 9. ## Access External Endpoints
-   To access external Nexus and GitLab, we need to have a Service and an EndpointSlice allows remote access to services outside of the OCP cluster.  To this end, use the service-endptslice-ext* below to setup the named endpoints.  The use those within the values.yaml as the hostname.  
+   To access external Nexus and GitLab, we need to have a Service and an EndpointSlice allows remote access to services outside of the OCP cluster.  To this end, use the service-endptslice-ext* below to setup the named endpoints.  Then use those within the values.yaml as the hostname.  
    
 
 11. ## Apply manifests for SA, secrets-nexus, secret-eap-mgmt.yaml, endpointslices: laptop-nexus / remote-nexus
