@@ -5,7 +5,7 @@ metadata:
   namespace: multi-war-helm-mvn
 spec:
   serviceAccountName: coolstoresa
-  applicationImage: multi-war-coolstore:latest
+  applicationImage: multi-war-app:latest
   replicas: 1
 
   env:
@@ -37,17 +37,6 @@ spec:
           key: password
 
 
-    # Database credentials injected from Kubernetes Secret for standalone-full-ha.xml
-    - name: DB_USER
-      valueFrom:
-        secretKeyRef:
-          name: eap-db-credentials
-          key: database-user
-    - name: DB_PASSWORD
-      valueFrom:
-        secretKeyRef:
-          name: eap-db-credentials
-          key: database-password
 
   resources:
     limits:
