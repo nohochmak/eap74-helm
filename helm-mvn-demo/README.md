@@ -1,6 +1,6 @@
-# Base EAP74 install 
+# Base EAP74 Install with standalone-full-ha.xml
 ## Helm values from directory helm-mvn-demo, and war files from the eap74-helm GitHub/GitLab repo
-## Pom.xml from directory war-collector-demo/
+## Pom.xml, standalone-openshift.xml from directory war-collector-demo/
 
 
 1. ## Install Helm
