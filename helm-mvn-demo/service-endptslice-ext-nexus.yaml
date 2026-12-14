@@ -27,4 +27,4 @@ endpoints:
   # this address is host machine (laptop) Gateway 
   # Discovery using: ifconfig | grep "inet " | grep -v 127.0.0.1
   - addresses:  
-      - "192.168.0.107"
+      - "192.168.0.105"
