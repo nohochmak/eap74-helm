@@ -15,6 +15,10 @@ build:
   env:
     - name: MAVEN_ARGS_APPEND
       value: "-Dcom.redhat.xpaas.repo.jbossorg"
+    # DO NOT USE IN PRODUCTION: Add the values below to MAVEN_ARGS_APPEND value above to disable TLS checking 
+    #- name: MAVEN_ARGS_APPEND
+    #  value: "-Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true -Dmaven.wagon.http.ssl.ignore.validity.dates=true"
+
       # 4. Critical Cloud HA Environment variables required by standalone-full-ha
     - name: WILDFLY_SERVER_CONFIGURATION
       value: "standalone-openshift.xml"
